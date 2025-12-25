@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction</title>
+    <style>
+        body {
+  color: white;
+}
+        body { font-family: Arial, sans-serif; background-color: #080000; }
+        .container { width: 100%; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        input, select { width: 100%; padding: 12px; margin: 8px 0; }
+        button { background-color: #abd2ac; color: white; padding: 14px 20px; border: none; cursor: pointer; width: 100%; }
+        button:hover { opacity: 0.8; }
+        .result { margin-top: 20px; padding: 10px; background-color: #e7f3fe; border-left: 6px solid #2196F3; }
+    
+        table, th, td {
+  border:1px solid black;
+}
+    </style>
+</head>
+<body>
+   <centre>
+    <h1 style="color:Tomato;"> About the heart diseases </h1>
+    <p>Heart disease refers to a range of conditions that affect the heart's 
+    ability to function properly. The most common form is coronary heart disease (CHD),
+     which occurs when the coronary arteries become narrowed or blocked due to the buildup 
+     of plaque, leading to reduced blood flow to the heart muscle. This can cause chest pain 
+     (angina), shortness of breath, or even a heart attack. Other types of heart disease include 
+     heart failure, arrhythmias, and valvular heart disease. Risk factors for heart disease 
+     include high blood pressure, high cholesterol, smoking, diabetes, and obesity. 
+    Heart disease remains one of the leading 
+      causes of death worldwide.
+</p>
+
+<h1 style="color:Tomato;">Coronary Heart Disease (CHD)</h1>
+<p>Coronary Heart Disease (CHD) is a condition characterized by the narrowing 
+    or blockage of the coronary arteries, which supply blood to the heart. 
+    The primary cause of CHD is atherosclerosis, a process where plaque—composed 
+    of fat, cholesterol, and other substances—builds up in the arteries, restricting blood flow. 
+    Common symptoms of CHD include chest pain (angina), shortness of breath, fatigue, 
+    and in severe cases, heart attacks. Major risk factors contributing to CHD include 
+    high blood pressure, high cholesterol levels, smoking, diabetes, obesity, and a 
+    sedentary lifestyle. Diagnosis typically involves tests such as electrocardiograms (ECG), 
+    stress tests, and coronary angiography. Treatment options range from lifestyle modifications 
+    and medications to more invasive procedures like angioplasty and coronary artery bypass 
+    grafting (CABG). Preventive measures, including maintaining a healthy diet, engaging in 
+    regular exercise, quitting smoking, and managing stress, play a crucial role in reducing 
+    the risk of CHD. If left untreated, CHD can lead to serious complications, including heart 
+    failure, arrhythmias, and sudden cardiac death. Early detection and effective management are 
+    essential for improving outcomes and enhancing quality of life for individuals affected by 
+    this condition.</p>
+
+    <h2 style="color:Tomato;">Risk Factors</h2>
+    <p>Major risk factors include high blood pressure, high cholesterol, 
+        smoking, diabetes, obesity, and a sedentary lifestyle.</p>
+    <h2 style="color:Tomato;">Diagnosis</h2> 
+    <p>Diagnosed through methods like electrocardiograms (ECG), 
+        stress tests, and coronary angiography.</p>
+    <h2 style="color:Tomato;">Treatment</h2>    
+    <p>Treatment options include lifestyle changes, medications, 
+        angioplasty, and coronary artery bypass grafting (CABG).</p>   
+ </centre>
+
+ <body>
+
+    <h2>Understanding Heart Prediction Data</h2>
+
+    <div style="display: flex; justify-content: center;">
+      <table style="width:100%;">
+        <tr>
+          <th>Feature</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>Sex_male</td>
+          <td>Gender of the individual (1 = Male, 0 = Female)</td>
+        </tr>
+        <tr>
+          <td>Age</td>
+          <td>Age of the individual in years</td>
+        </tr>
+         <tr>
+          <td>Education</td>
+          <td>Education of the individual in scale 1-4</td>
+        </tr>
+        <tr>
+          <td>currentSmoker</td>
+          <td>Smoking status (1 = Current smoker, 0 = Non-smoker)</td>
+        </tr>
+        <tr>
+          <td>cigsPerDay</td>
+          <td>Number of cigarettes smoked per day</td>
+        </tr>
+        <tr>
+          <td>BPMeds</td>
+          <td>Blood pressure medication (1 = Yes, 0 = No)</td>
+        </tr>
+        <tr>
+          <td>prevalentStroke</td>
+          <td>History of stroke (1 = Yes, 0 = No)</td>
+        </tr>
+        <tr>
+          <td>prevalentHypa</td>
+          <td>History of hypertension (1 = Yes, 0 = No)</td>
+        </tr>
+        <tr>
+          <td>diabetes</td>
+          <td>Diabetes status (1 = Yes, 0 = No)</td>
+        </tr>
+        <tr>
+          <td>totChol</td>
+          <td>Total cholesterol level (mg/dL)</td>
+        </tr>
+        <tr>
+          <td>sysBP</td>
+          <td>Systolic blood pressure (mm Hg)</td>
+        </tr>
+        <tr>
+          <td>diaBP</td>
+          <td>Diastolic blood pressure (mm Hg)</td>
+        </tr>
+        <tr>
+          <td>BMI</td>
+          <td>Body Mass Index (kg/m²)</td>
+        </tr>
+        <tr>
+          <td>heartRate</td>
+          <td>Heart rate (beats per minute)</td>
+        </tr>
+        <tr>
+          <td>glucose</td>
+          <td>Blood glucose level (mg/dL)</td>
+        </tr>
+        <tr>
+          <td>TenYearCHD</td>
+          <td>Target variable (1 = CHD event within 10 years, 0 = No)</td>
+        </tr>
+      </table>
+    </div>
+ </body>
+
+    <div class="container">
+        <h2 style="color:rgb(212, 37, 37);">Heart Disease Prediction</h2>
+        <form action="/predict" method="post">
+            <label for="gender" style="color:rgb(0, 0, 0);">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label for="age" style="color:rgb(0, 0, 0);">Age:</label>
+            <input type="number" id="age" name="age" min="20" max="100" required>
+
+            <label for="education" style="color:black;">Education Level:</label>
+            <select id="education" name="education" required>
+            <option value="1">1 - High School</option>
+            <option value="2">2 - Diploma</option>
+            <option value="3">3 - Graduate</option>
+            <option value="4">4 - Post Graduate</option>
+            </select>
+
+            <label for="smoking_status" style="color:rgb(0, 0, 0);">Smoking Status:</label>
+            <select id="smoking_status" name="smoking_status" required>
+                <option value="Current Smoker">Current Smoker</option>
+                <option value="Non-Smoker">Non-Smoker</option>
+            </select>
+
+            <label for="cigsPerDay" style="color:rgb(0, 0, 0);">Cigarettes Per Day:</label>
+            <input type="number" id="cigsPerDay" name="cigsPerDay" min="0" value="0" required>
+
+            <label for="bp_meds" style="color:rgb(0, 0, 0);">Blood Pressure Medication:</label>
+            <select id="bp_meds" name="bp_meds" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label for="stroke_history" style="color:rgb(0, 0, 0);">History of Stroke:</label>
+            <select id="stroke_history" name="stroke_history" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label for="hypertension" style="color:rgb(0, 0, 0);">History of Hypertension:</label>
+            <select id="hypertension" name="hypertension" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label for="diabetes" style="color:rgb(0, 0, 0);">Diabetes Status:</label>
+            <select id="diabetes" name="diabetes" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label for="totChol" style="color:rgb(0, 0, 0);">Total Cholesterol (mg/dL):</label>
+            <input type="number" id="totChol" name="totChol" min="100" max="400" required>
+
+            <label for="sysBP" style="color:rgb(0, 0, 0);">Systolic Blood Pressure (mm Hg):</label>
+            <input type="number" id="sysBP" name="sysBP" min="80" max="250" required>
+
+            <label for="diaBP" style="color:rgb(0, 0, 0);">Diastolic Blood Pressure (mm Hg):</label>
+            <input type="number" id="diaBP" name="diaBP" min="40" max="150" required>
+
+            <label for="BMI" style="color:rgb(0, 0, 0);">Body Mass Index (kg/m²):</label>
+            <input type="number" id="BMI" name="BMI" step="0.1" min="10" max="60" required>
+
+            <label for="heartRate" style="color:rgb(0, 0, 0);">Heart Rate (beats per minute):</label>
+            <input type="number" id="heartRate" name="heartRate" min="30" max="200" required>
+
+            <label for="glucose" style="color:rgb(0, 0, 0);">Glucose Level (mg/dL):</label>
+            <input type="number" id="glucose" name="glucose" min="50" max="300" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <h3 style="color:black">Prediction Result:</h3>
+                <p style="color:black">{{ prediction|safe }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
